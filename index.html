@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mahmoud Genaidy — Water Management, Remote Sensing &amp; Geospatial AI</title>
+  <meta name="description" content="Portfolio of Mahmoud Genaidy — Agricultural & Water Management Engineer (MSc, CIHEAM Bari & Politecnico di Bari) building FAO WaPOR v3 remote sensing pipelines, center-pivot diagnostics, and Geospatial AI tools." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://migox3.github.io/" />
+  <meta property="og:title" content="Mahmoud Genaidy — Water Management, Remote Sensing &amp; Geospatial AI" />
+  <meta property="og:description" content="20 m FAO WaPOR v3 satellite analytics, center-pivot irrigation diagnostics, and open-source Geospatial AI / MCP tools." />
+  <meta property="og:image" content="https://migox3.github.io/assets/videos/wapor-assistant-poster.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%231f5744'/%3E%3Ccircle cx='16' cy='16' r='8' fill='none' stroke='%23ffffff' stroke-width='1.5' stroke-dasharray='3 2'/%3E%3Cline x1='16' y1='16' x2='25' y2='10' stroke='%237bc4a9' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='2.5' fill='%23ffffff'/%3E%3C/svg%3E" />
+
+  <!-- Zero-flash theme & JS flag before first paint -->
+  <script>
+    (function () {
+      document.documentElement.classList.add('js');
+      try {
+        var saved = localStorage.getItem('mg-theme');
+        if (saved === 'dark' || saved === 'light') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Top Gradient Scroll Progress -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Ambient Organic Background & Mouse Glow -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="dot-grid"></div>
+    <div class="ambient-blob ambient-blob--1"></div>
+    <div class="ambient-blob ambient-blob--2"></div>
+    <div class="ambient-blob ambient-blob--3"></div>
+  </div>
+  <div class="cursor-glow" id="cursor-glow" aria-hidden="true"></div>
+
+  <!-- Floating Frosted-Glass Pill Navigation -->
+  <header class="nav-wrap">
+    <nav class="nav-pill" aria-label="Primary navigation">
+      <a href="#top" class="brand-link">
+        <span>Mahmoud Genaidy</span>
+      </a>
+
+      <div class="nav-links" id="nav-links">
+        <a href="#about" class="nav-link" data-spy="about">About</a>
+        <a href="#work" class="nav-link" data-spy="work">Projects</a>
+        <a href="#journey" class="nav-link" data-spy="journey">Journey</a>
+        <a href="#skills" class="nav-link" data-spy="skills">Skills</a>
+      </div>
+
+      <div class="nav-actions">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle dark and light theme" title="Switch theme">
+          <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+          </svg>
+          <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
+          </svg>
+        </button>
+
+        <a href="#contact" class="btn btn--accent nav-cta-desktop">Contact</a>
+
+        <button id="mobile-burger" class="icon-btn nav-burger" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile Full-Screen Menu -->
+  <div id="mobile-menu" class="mobile-menu" aria-hidden="true">
+    <a href="#about" class="mobile-nav-link">About</a>
+    <a href="#work" class="mobile-nav-link">Flagship Projects</a>
+    <a href="#journey" class="mobile-nav-link">Journey &amp; Education</a>
+    <a href="#skills" class="mobile-nav-link">Skills &amp; Languages</a>
+    <a href="#contact" class="mobile-nav-link">Contact</a>
+    <button type="button" class="btn btn--accent" data-open-more>More About Mahmoud →</button>
+  </div>
+
+  <main class="page-shell" id="top">
+
+    <!-- ====================================================================
+         SECTION 1: HERO (Animated Signature + Editorial + Orbital Portrait)
+         ==================================================================== -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <!-- Left Editorial Column -->
+          <div>
+            <div class="status-pill">
+              <span class="status-chip"><span class="pulse-dot"></span> MSc</span>
+              <span class="status-meta">CIHEAM Bari &amp; Politecnico di Bari · Open to Roles</span>
+            </div>
+
+            <!-- Animated Editorial Flourish -->
+            <div class="hero-signature" aria-hidden="true">
+              <span class="hero-sig-text">Water · Earth Observation · AI</span>
+              <svg class="hero-sig-svg" viewBox="0 0 120 18">
+                <path class="sig-path" d="M2 12 C28 3, 56 16, 86 8 C98 5, 108 6, 118 4"/>
+              </svg>
+            </div>
+
+            <h1 class="hero-h1">
+              Mahmoud
+              <span class="serif-italic">Genaidy</span>
+            </h1>
+
+            <div class="hero-type-row">
+              <span>Agricultural &amp; Water Engineer building</span>
+              <span class="hero-type-word" id="hero-type-word">FAO WaPOR v3 analytics</span><span class="type-caret" aria-hidden="true"></span>
+            </div>
+
+            <p class="hero-lede">
+              Uniting <strong>20 m satellite remote sensing</strong>, <strong>center-pivot hydraulics</strong>, and
+              <strong>production Geospatial AI software</strong> to help water-tech, Earth observation, and smart-agriculture teams turn field pixels into measurable water and yield gains.
+            </p>
+
+            <div class="hero-ctas">
+              <a href="#work" class="btn btn--primary">
+                Explore flagship work
+                <span class="btn-arrow" aria-hidden="true">→</span>
+              </a>
+              <a href="assets/Mahmoud_Genaidy_CV.pdf" download="Mahmoud_Genaidy_CV.pdf" class="btn btn--ghost">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Download CV (PDF)
+              </a>
+              <button type="button" class="btn btn--ghost" data-open-video="wapor-mcp">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                45s Showreel
+              </button>
+            </div>
+
+            <div class="hero-socials">
+              <a href="https://www.linkedin.com/in/abdelmageed2000/" target="_blank" rel="noopener noreferrer" class="social-chip" aria-label="LinkedIn">in · LinkedIn</a>
+              <a href="https://github.com/Migox3" target="_blank" rel="noopener noreferrer" class="social-chip" aria-label="GitHub">GH · Migox3</a>
+              <a href="mailto:mahmoudgenaidy23@gmail.com" class="social-chip" aria-label="Email">Email</a>
+              <a href="https://wa.me/393515382063" target="_blank" rel="noopener noreferrer" class="social-chip" aria-label="WhatsApp">WhatsApp</a>
+            </div>
+          </div>
+
+          <!-- Right Frameless Cutout Portrait + 360° Mouse-Orbiting 3D Satellite -->
+          <div class="hero-orbital" id="hero-orbital">
+            <!-- Full-Stage Real-Time Three.js 3D Satellite orbiting around Mahmoud with the mouse -->
+            <div class="sat-3d-stage" aria-hidden="true">
+              <canvas id="hero-sat-3d" class="sat-3d-canvas"></canvas>
+            </div>
+
+            <!-- Pure Frameless Cutout Stage (Zero Square Box!) -->
+            <div class="eo-portrait-open">
+              <div class="eo-canvas-open">
+                <canvas id="hero-portrait-canvas" class="eo-portrait-canvas" role="img" aria-label="Mahmoud Genaidy interactive pixel-scanned portraits across CIHEAM Bari, MSc thesis defense, and Matera"></canvas>
+              </div>
+
+              <!-- Compact Floating Scene Pill underneath portrait -->
+              <div class="eo-float-controls">
+                <div class="eo-float-meta">
+                  <span class="eo-band-dot" id="scan-status-badge" aria-hidden="true"></span>
+                  <div class="eo-cap-title" id="frame-caption-title">01 · Field &amp; Water Engineer</div>
+                  <div class="eo-cap-coord" id="frame-caption-coord">41.04°N 16.88°E · CIHEAM BARI</div>
+                </div>
+                <div class="eo-frame-dots" role="group" aria-label="Select portrait scene">
+                  <button type="button" class="eo-dot is-active" data-portrait-idx="0" aria-pressed="true">01</button>
+                  <button type="button" class="eo-dot" data-portrait-idx="1" aria-pressed="false">02</button>
+                  <button type="button" class="eo-dot" data-portrait-idx="2" aria-pressed="false">03</button>
+                  <button type="button" class="eo-scan-btn" id="scan-next-btn" title="Trigger satellite pixel scan to next photo">↻</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Infinite Credentials & Tech Marquee -->
+      <div class="marquee-wrap" aria-label="Core platforms and affiliations">
+        <div class="marquee-track">
+          <span class="marquee-item"><span class="marquee-dot"></span>CIHEAM Bari (MSc)</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Politecnico di Bari</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>FAO WaPOR v3 Level-3 (20 m)</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Center-Pivot Hydraulics</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>Model Context Protocol (MCP)</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>QGIS &amp; PyQGIS</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>FastAPI &amp; Leaflet</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>GDAL / Rasterio / PostGIS</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>EASA UAS Pilot A1/A3</span>
+          <span class="marquee-item"><span class="marquee-dot"></span>SEKEM · Khater Sports</span>
+          <!-- Duplicate for seamless loop -->
+          <span class="marquee-item" aria-hidden="true"><span class="marquee-dot"></span>CIHEAM Bari (MSc)</span>
+          <span class="marquee-item" aria-hidden="true"><span class="marquee-dot"></span>Politecnico di Bari</span>
+          <span class="marquee-item" aria-hidden="true"><span class="marquee-dot"></span>FAO WaPOR v3 Level-3 (20 m)</span>
+          <span class="marquee-item" aria-hidden="true"><span class="marquee-dot"></span>Center-Pivot Hydraulics</span>
+          <span class="marquee-item" aria-hidden="true"><span class="marquee-dot"></span>Model Context Protocol (MCP)</span>
+          <span class="marquee-item" aria-hidden="true"><span class="marquee-dot"></span>QGIS &amp; PyQGIS</span>
+          <span class="marquee-item" aria-hidden="true"><span class="marquee-dot"></span>FastAPI &amp; Leaflet</span>
+          <span class="marquee-item" aria-hidden="true"><span class="marquee-dot"></span>GDAL / Rasterio / PostGIS</span>
+          <span class="marquee-item" aria-hidden="true"><span class="marquee-dot"></span>EASA UAS Pilot A1/A3</span>
+          <span class="marquee-item" aria-hidden="true"><span class="marquee-dot"></span>SEKEM · Khater Sports</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 2: ABOUT (Scroll-Scrubbed Manifesto + Bento + More About)
+         ==================================================================== -->
+    <section class="band" id="about">
+      <div class="container">
+        <div class="eyebrow">About</div>
+
+        <!-- Ahmed Genaidy inspired scroll-scrubbed word-by-word reveal -->
+        <div class="manifesto-wrap">
+          <p class="manifesto-text" id="manifesto-text">
+            I engineer where satellite remote sensing meets pressurized farmland. Instead of stopping at static spreadsheets or disconnected GIS layers, I build deterministic Python pipelines, interactive web tools, and field-calibrated hydraulic diagnostics that tell agribusinesses and water operators exactly where every cubic meter goes.
+          </p>
+        </div>
+
+        <div class="about-bento" data-reveal>
+          <div class="bento-card bento-bio">
+            <div>
+              <p style="margin-bottom: 14px;">
+                I started in <strong>Agricultural Engineering at Ain Shams University in Cairo</strong>, cutting my teeth on commercial irrigation &amp; landscape design at <strong>Khater Sports</strong>, ERPNext farm water records at <strong>SEKEM</strong>, and Rain Bird / Hunter controller engineering across Egypt.
+              </p>
+              <p>
+                Awarded a fully funded scholarship to <strong>CIHEAM Bari and Politecnico di Bari (Italy)</strong>, I completed my MSc in <em>Sustainable Water and Land Management</em> (Oct 2026)—combining 240 FAO WaPOR v3 Level-3 (20 m) satellite rasters with ground records and open-source <strong>Agentic AI / MCP workflows</strong> to diagnose center-pivot water productivity in arid sandy soils.
+              </p>
+            </div>
+
+            <!-- Verified 15-Country Footprint Strip (Crisp Vector SVG Flags) -->
+            <div class="bio-flags-bar">
+              <div class="bio-flags-head">
+                <span class="bio-flags-label">GLOBAL FOOTPRINT · 15 COUNTRIES VISITED</span>
+                <button type="button" class="bio-flags-link" data-open-more="travel">Explore 3D Travel Globe →</button>
+              </div>
+              <div class="bio-flags-row" id="bio-flags-row" aria-label="15 countries visited by Mahmoud Genaidy"></div>
+            </div>
+          </div>
+
+          <div class="bento-stats">
+            <div class="bento-stat-box">
+              <div class="stat-big">240</div>
+              <div class="stat-label">WaPOR v3 Level-3 (20 m) satellite rasters analyzed across two wheat seasons</div>
+            </div>
+            <div class="bento-stat-box">
+              <div class="stat-big">14</div>
+              <div class="stat-label">Open-source FAO WaPOR MCP tools &amp; persisted hydrological equations shipped</div>
+            </div>
+            <div class="bento-stat-box">
+              <div class="stat-big">52–60%</div>
+              <div class="stat-label">Consumed fraction diagnosed — unlocking 10.3–22.4% modeled pumping cuts</div>
+            </div>
+            <div class="bento-stat-box">
+              <div class="stat-big">4</div>
+              <div class="stat-label">Languages spoken — Arabic (Native), English (B2), Italian (A2), French (A1)</div>
+            </div>
+          </div>
+
+          <div class="bento-meta-row">
+            <div class="meta-tile">
+              <span class="meta-tile__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-5.7 7-11a7 7 0 1 0-14 0c0 5.3 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+              </span>
+              <div>
+                <div class="meta-tile__k">Based In</div>
+                <div class="meta-tile__v">Valenzano, Bari · Italy</div>
+              </div>
+            </div>
+
+            <div class="meta-tile">
+              <span class="meta-tile__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2L2 7l10 5 10-5-10-5Z"/><path d="M2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+              </span>
+              <div>
+                <div class="meta-tile__k">Specialties</div>
+                <div class="meta-tile__v">WaPOR EO · GIS · MCP AI</div>
+              </div>
+            </div>
+
+            <div class="meta-tile">
+              <span class="meta-tile__icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 12m-3 0a3 3 0 1 0 6 0a3 3 0 1 0-6 0"/><path d="M4 7h4l2 2M20 7h-4l-2 2M4 17h4l2-2M20 17h-4l-2-2"/></svg>
+              </span>
+              <div>
+                <div class="meta-tile__k">Drone License</div>
+                <div class="meta-tile__v">EASA / DAC UAS A1/A3</div>
+              </div>
+            </div>
+
+            <!-- PROMINENT "MORE ABOUT MAHMOUD" BUTTON -->
+            <button type="button" class="more-trigger-card" data-open-more>
+              <div>
+                <div class="more-trigger-title">More About Mahmoud</div>
+                <div class="more-trigger-sub">Basketball 2015–2022 · Referee 2018–Now · Volunteering · Travel</div>
+              </div>
+              <span class="more-trigger-arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 3: 4 FLAGSHIP WATER & REMOTE-SENSING PROJECTS (2x2 GRID)
+         ==================================================================== -->
+    <section class="band" id="work">
+      <div class="container">
+        <div class="section-head-row" data-reveal>
+          <div>
+            <div class="eyebrow">Water &amp; Remote-Sensing Work</div>
+            <h2 class="section-title">What I've <span class="serif-italic">built &amp; validated</span></h2>
+          </div>
+
+          <div class="filter-bar" role="group" aria-label="Filter flagship projects">
+            <button type="button" class="filter-pill is-active" data-filter="all">All (4)</button>
+            <button type="button" class="filter-pill" data-filter="ai">Geospatial AI</button>
+            <button type="button" class="filter-pill" data-filter="rs">Remote Sensing</button>
+            <button type="button" class="filter-pill" data-filter="research">Field Research</button>
+          </div>
+        </div>
+
+        <div class="projects-grid">
+          <!-- Project 1: WaPOR v3 Assistant (Exact 1:35 LinkedIn Demo Master) -->
+          <article class="project-card" data-tags="ai rs" data-reveal>
+            <div class="project-media" data-open-video="wapor-assistant" role="button" tabindex="0" aria-label="Play WaPOR v3 Assistant 1:35 Demo Video">
+              <span class="media-badge">LIVE DEMO · 1:35</span>
+              <video muted loop playsinline preload="none" poster="assets/videos/wapor-assistant-poster.jpg">
+                <source src="assets/videos/wapor-assistant-demo.mp4" type="video/mp4" />
+              </video>
+              <span class="media-play-pill">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                Play Video (1:35)
+              </span>
+            </div>
+            <div class="project-body">
+              <div class="project-kicker">Open-Source Geospatial Web Application</div>
+              <h3 class="project-title">WaPOR v3 Assistant — Interactive Satellite Water &amp; Crop Analytics</h3>
+              <p class="project-desc">
+                Built from the tool I needed during my MSc at CIHEAM Bari: draw a circle or Magic Wand selection around any center-pivot field, ask in plain English, drill from field average down to a single 20 m pixel time series, compare against the whole field, inspect original FAO WaPOR v3 sources, and export to GeoJSON, Shapefile, GeoTIFF, or Excel.
+              </p>
+              <div class="project-metrics">
+                <span class="metric-chip">FastAPI + Leaflet</span>
+                <span class="metric-chip">GDAL / Rasterio</span>
+                <span class="metric-chip">Gemini API</span>
+                <span class="metric-chip">14 FAO Equations</span>
+              </div>
+              <div class="project-footer">
+                <div style="display:flex; flex-wrap:wrap; gap:12px; align-items:center;">
+                  <a href="https://github.com/Migox3/wapor-v3-assistant" target="_blank" rel="noopener noreferrer" class="project-link">
+                    GitHub Repo ↗
+                  </a>
+                  <a href="https://lnkd.in/p/e-sVYsM8" target="_blank" rel="noopener noreferrer" class="project-link project-link--muted">
+                    LinkedIn Post ↗
+                  </a>
+                </div>
+                <button type="button" class="project-btn-sm" data-open-video="wapor-assistant">Watch Demo</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2: WaPOR v3 MCP Server -->
+          <article class="project-card" data-tags="ai rs" data-reveal style="--d: 80ms">
+            <div class="project-media" data-open-video="wapor-mcp" role="button" tabindex="0" aria-label="Play WaPOR v3 MCP Server 45-second Showreel">
+              <span class="media-badge">MCP SERVER · 45S SHOWREEL</span>
+              <video muted loop playsinline preload="none" poster="assets/videos/wapor-mcp-poster.jpg">
+                <source src="assets/videos/wapor-mcp-demo.mp4" type="video/mp4" />
+              </video>
+              <span class="media-play-pill">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                Play 45s Reel
+              </span>
+            </div>
+            <div class="project-body">
+              <div class="project-kicker">Model Context Protocol · Autonomous EO Tooling</div>
+              <h3 class="project-title">WaPOR v3 MCP Server — 14 Zero-Hallucination Satellite Tools</h3>
+              <p class="project-desc">
+                Standalone MCP server connecting Claude Desktop, Cursor, Antigravity, Gemini CLI, and VS Code directly to 57 live FAO WaPOR v3 variables across 37 Level-3 schemes. Streams ~29 KB AOI clips from 4.2 GB COGs via HTTP range requests and runs 30 m inward-buffered weak-zone uniformity diagnostics (CU, DU_lq, CV).
+              </p>
+              <div class="project-metrics">
+                <span class="metric-chip">Python 3.11+</span>
+                <span class="metric-chip">4.2 GB → 29 KB COG</span>
+                <span class="metric-chip">CU · DU_lq · CV</span>
+                <span class="metric-chip">MAE 0.0035 mm/d</span>
+              </div>
+              <div class="project-footer">
+                <a href="https://github.com/Migox3/wapor-v3-mcp" target="_blank" rel="noopener noreferrer" class="project-link">
+                  github.com/Migox3/wapor-v3-mcp ↗
+                </a>
+                <button type="button" class="project-btn-sm" data-open-video="wapor-mcp">Watch Reel</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3: Desert Center-Pivot Wheat Water Productivity Research -->
+          <article class="project-card" data-tags="rs research" data-reveal>
+            <div class="project-media project-media--figure" data-open-figures="0" role="button" tabindex="0" aria-label="Open 6 Publication Figures from Agricultural Water Management Manuscript">
+              <span class="media-badge">AWM MANUSCRIPT · 6 FIGURES</span>
+              <img src="assets/figures/Graphical_Abstract.png" alt="Graphical abstract of field-scale desert center-pivot wheat water productivity research using FAO WaPOR v3 Level-3 and MCP AI" loading="lazy" />
+              <span class="media-play-pill">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                Inspect 6 Figures
+              </span>
+            </div>
+            <div class="project-body">
+              <div class="project-kicker">CIHEAM Bari MSc Thesis n. 1155 · Target: Agricultural Water Management (Elsevier)</div>
+              <h3 class="project-title">Diagnosing Desert Center-Pivot Wheat Water Productivity at 20 m</h3>
+              <p class="project-desc">
+                Evaluates two commercial desert wheat center pivots (22.75 ha &amp; 35.27 ha) in El-Salhiya, Egypt across 2024/25–2025/26 using 240 WaPOR v3 L3 rasters, farm records, FAO-56 agro-meteorology, EG-ZAN flux-tower bounds, and a deterministic MCP advisory workflow.
+              </p>
+              <div class="project-metrics">
+                <span class="metric-chip">CWP 1.56–1.70 kg/m³</span>
+                <span class="metric-chip">PBIAS −7.1%</span>
+                <span class="metric-chip">10.3–22.4% Water Cut</span>
+                <span class="metric-chip">+0.76–1.22 t/ha</span>
+              </div>
+              <div class="project-footer">
+                <button type="button" class="project-link" data-open-figures="0">Browse all 6 scientific figures ↗</button>
+                <button type="button" class="project-btn-sm" id="copy-citation-btn">Copy Citation</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 4: QGIS x Universal MCP Automation -->
+          <article class="project-card" data-tags="ai rs" data-reveal style="--d: 80ms">
+            <div class="project-media" data-open-video="qgis-mcp" role="button" tabindex="0" aria-label="Play QGIS x Universal MCP 54-second Master Showreel">
+              <span class="media-badge">QGIS × MCP · 54S SHOWREEL</span>
+              <video muted loop playsinline preload="none" poster="assets/videos/qgis-mcp-poster.jpg">
+                <source src="assets/videos/qgis-mcp-demo.mp4" type="video/mp4" />
+              </video>
+              <span class="media-play-pill">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
+                Play 54s Reel
+              </span>
+            </div>
+            <div class="project-body">
+              <div class="project-kicker">Geospatial Automation &amp; PyQGIS Orchestration</div>
+              <h3 class="project-title">QGIS × Universal MCP — Prompt-to-Map Desktop GIS Workflows</h3>
+              <p class="project-desc">
+                Bridges Antigravity, Claude Code, and ChatGPT directly to live QGIS 3.x across 125 PyQGIS MCP tools—automating CRS reprojection (EPSG:4326 → 3857), pseudocolor raster styling, zonal statistics, top-yield hotspot extraction (3,560 ha), and GeoJSON export from natural-language prompts.
+              </p>
+              <div class="project-metrics">
+                <span class="metric-chip">125 PyQGIS Tools</span>
+                <span class="metric-chip">JSON-RPC MCP</span>
+                <span class="metric-chip">Zonal Stats &amp; Rasters</span>
+                <span class="metric-chip">Live QGIS 3.x</span>
+              </div>
+              <div class="project-footer">
+                <span class="project-link" style="color: var(--muted); cursor: default;">QGIS 3.x · Antigravity · Claude Code</span>
+                <button type="button" class="project-btn-sm" data-open-video="qgis-mcp">Watch 54s Showreel</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 5: TABBED JOURNEY (Experience · Education · Licenses)
+         ==================================================================== -->
+    <section class="band" id="journey">
+      <div class="container">
+        <div class="section-head-row" data-reveal>
+          <div>
+            <div class="eyebrow">Career &amp; Academic Track</div>
+            <h2 class="section-title">Experience, education &amp; <span class="serif-italic">credentials</span></h2>
+          </div>
+
+          <div class="journey-tabs" role="tablist" aria-label="Career journey sections">
+            <button type="button" class="journey-tab is-active" role="tab" aria-selected="true" data-journey="exp">Experience <span>3</span></button>
+            <button type="button" class="journey-tab" role="tab" aria-selected="false" data-journey="edu">Education <span>3</span></button>
+            <button type="button" class="journey-tab" role="tab" aria-selected="false" data-journey="cert">Licenses &amp; Courses <span>3</span></button>
+          </div>
+        </div>
+
+        <!-- Experience Panel -->
+        <div class="journey-list journey-panel" id="journey-exp" data-reveal>
+          <div class="career-row">
+            <div class="career-row__top">
+              <div class="career-org">
+                <span class="career-mark">KS</span>
+                <div>
+                  <h3>Khater Sports</h3>
+                  <p>Cairo, Egypt</p>
+                </div>
+              </div>
+              <div class="career-role">Agricultural Landscape &amp; Technical Office Engineer</div>
+              <div class="career-right">
+                <span class="career-date">06/2023 – 08/2024</span>
+                <button type="button" class="details-toggle" aria-expanded="false">Details</button>
+              </div>
+            </div>
+            <div class="career-details">
+              Owned technical-office delivery for commercial sports and green-infrastructure projects: produced 2D/3D AutoCAD irrigation and landscape design drawings, prepared project pricing/BOQs, and maintained formal engineering documentation packages.
+            </div>
+          </div>
+
+          <div class="career-row">
+            <div class="career-row__top">
+              <div class="career-org">
+                <span class="career-mark">SK</span>
+                <div>
+                  <h3>SEKEM</h3>
+                  <p>Belbeis, Egypt</p>
+                </div>
+              </div>
+              <div class="career-role">Agricultural Engineer — Farm &amp; ERPNext Water Data</div>
+              <div class="career-right">
+                <span class="career-date">01/2023 – 05/2023</span>
+                <button type="button" class="details-toggle" aria-expanded="false">Details</button>
+              </div>
+            </div>
+            <div class="career-details">
+              Verified and audited commercial growers' operational records for completeness and accuracy across sustainable desert farms, and managed structured ERPNext agricultural water datasets supporting farm-level resource planning.
+            </div>
+          </div>
+
+          <div class="career-row">
+            <div class="career-row__top">
+              <div class="career-org">
+                <span class="career-mark">IR</span>
+                <div>
+                  <h3>Orascom (Rain Bird) · SHIRA (Hunter) · AERI · REEM GREEN</h3>
+                  <p>Cairo &amp; Giza, Egypt</p>
+                </div>
+              </div>
+              <div class="career-role">Irrigation Systems &amp; Field Engineering Internships</div>
+              <div class="career-right">
+                <span class="career-date">2021 – 2023</span>
+                <button type="button" class="details-toggle" aria-expanded="false">Details</button>
+              </div>
+            </div>
+            <div class="career-details">
+              Multi-company technical training spanning Rain Bird and Hunter irrigation controllers, pressurized hydraulic network adjustment and aftersales diagnostics, site execution at REEM GREEN, and irrigation system methodology at Egypt's Agricultural Engineering Research Institute (AERI).
+            </div>
+          </div>
+        </div>
+
+        <!-- Education Panel -->
+        <div class="journey-list journey-panel is-hidden" id="journey-edu">
+          <div class="career-row">
+            <div class="career-row__top">
+              <div class="career-org">
+                <span class="career-mark">CB</span>
+                <div>
+                  <h3>CIHEAM Bari</h3>
+                  <p>Valenzano, Bari, Italy · Fully Funded Scholarship</p>
+                </div>
+              </div>
+              <div class="career-role">MSc in Sustainable Water &amp; Land Management in Agricultural Ecosystems (EQF 7)</div>
+              <div class="career-right">
+                <span class="career-date">11/2024 – 10/2026</span>
+                <button type="button" class="details-toggle" aria-expanded="false">Details</button>
+              </div>
+            </div>
+            <div class="career-details">
+              Thesis n. 1155: <em>"Assessing Field-Scale Crop Water Productivity in Egypt Combining Ground Records, FAO WaPOR Level-3, and Agentic AI Workflows"</em> (supervised by Dr. Aymen Sawassi &amp; Dr. Amr Sabahy), now adapted into a full-length manuscript targeted for <em>Agricultural Water Management</em> (Elsevier).
+            </div>
+          </div>
+
+          <div class="career-row">
+            <div class="career-row__top">
+              <div class="career-org">
+                <span class="career-mark">PB</span>
+                <div>
+                  <h3>Politecnico di Bari</h3>
+                  <p>Bari, Italy</p>
+                </div>
+              </div>
+              <div class="career-role">II-Level Postgraduate Master's Diploma in Sustainable Water &amp; Land Management (EQF 7)</div>
+              <div class="career-right">
+                <span class="career-date">10/2024 – 06/2025</span>
+                <button type="button" class="details-toggle" aria-expanded="false">Details</button>
+              </div>
+            </div>
+            <div class="career-details">
+              Joint Italian engineering postgraduate diploma covering hydrology, hydraulic infrastructure, remote sensing, water-resources modeling, and Mediterranean irrigation efficiency.
+            </div>
+          </div>
+
+          <div class="career-row">
+            <div class="career-row__top">
+              <div class="career-org">
+                <span class="career-mark">AS</span>
+                <div>
+                  <h3>Ain Shams University</h3>
+                  <p>Faculty of Agriculture · Cairo, Egypt</p>
+                </div>
+              </div>
+              <div class="career-role">Bachelor's Degree in Agricultural Engineering (EQF 6)</div>
+              <div class="career-right">
+                <span class="career-date">09/2019 – 06/2022</span>
+                <button type="button" class="details-toggle" aria-expanded="false">Details</button>
+              </div>
+            </div>
+            <div class="career-details">
+              Core engineering foundation in pressurized irrigation networks, soil-water-plant hydraulics, surveying, agricultural machinery, AutoCAD engineering drawing, and water-resource systems.
+            </div>
+          </div>
+        </div>
+
+        <!-- Licenses & Courses Panel -->
+        <div class="journey-list journey-panel is-hidden" id="journey-cert">
+          <div class="career-row">
+            <div class="career-row__top">
+              <div class="career-org">
+                <span class="career-mark">EU</span>
+                <div>
+                  <h3>EASA &amp; Luxembourg Civil Aviation Authority (DAC)</h3>
+                  <p>European Union</p>
+                </div>
+              </div>
+              <div class="career-role">UAS Remote Pilot Certificate — Open Category A1/A3</div>
+              <div class="career-right">
+                <span class="career-date">Active License</span>
+                <button type="button" class="details-toggle" aria-expanded="false">Details</button>
+              </div>
+            </div>
+            <div class="career-details">
+              EU-recognized unmanned aircraft remote pilot certification enabling compliant agricultural drone operations, aerial field scouting, and UAV multispectral/thermal survey planning.
+            </div>
+          </div>
+
+          <div class="career-row">
+            <div class="career-row__top">
+              <div class="career-org">
+                <span class="career-mark">UP</span>
+                <div>
+                  <h3>University "Ukshin Hoti" Prizren</h3>
+                  <p>Prizren, Kosovo · International Summer School</p>
+                </div>
+              </div>
+              <div class="career-role">Green Products &amp; Sustainable Consumer Behavior (EQF 5)</div>
+              <div class="career-right">
+                <span class="career-date">08/2026</span>
+                <button type="button" class="details-toggle" aria-expanded="false">Details</button>
+              </div>
+            </div>
+            <div class="career-details">
+              Intensive international program examining sustainable agri-food value chains, circular product positioning, and green market adoption across Europe.
+            </div>
+          </div>
+
+          <div class="career-row">
+            <div class="career-row__top">
+              <div class="career-org">
+                <span class="career-mark">AI</span>
+                <div>
+                  <h3>University "Ukshin Hoti" Prizren</h3>
+                  <p>Prizren, Kosovo · Mentor: Blekinge Institute of Technology, Sweden</p>
+                </div>
+              </div>
+              <div class="career-role">Artificial Intelligence &amp; Human-Machine Interaction (Grade 10 · 4 ECTS)</div>
+              <div class="career-right">
+                <span class="career-date">07/2025 – 08/2025</span>
+                <button type="button" class="details-toggle" aria-expanded="false">Details</button>
+              </div>
+            </div>
+            <div class="career-details">
+              Completed with top grade (10/10, 4 ECTS) under Dr.sc. Ilir Jusufi—studying human-centered AI interface design and interactive decision-support systems that directly informed the WaPOR v3 Assistant UI.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 6: SKILLS, TOOLBOX & CONIC LANGUAGE RINGS
+         ==================================================================== -->
+    <section class="band" id="skills">
+      <div class="container">
+        <div class="section-head-row" data-reveal>
+          <div>
+            <div class="eyebrow">Technical Capabilities</div>
+            <h2 class="section-title">Tools, engineering depth &amp; <span class="serif-italic">languages</span></h2>
+          </div>
+        </div>
+
+        <div class="skills-grid" id="skills-grid" data-reveal>
+          <!-- Column 1: Animated Gradient Skill Bars -->
+          <div class="skill-panel">
+            <h3>Core Competencies <span>01</span></h3>
+            <div class="skill-bars">
+              <div class="skill-bar">
+                <div class="skill-bar-label"><span>FAO WaPOR v3 &amp; Satellite Remote Sensing</span><span>94%</span></div>
+                <div class="skill-track"><div class="skill-fill" data-width="94"></div></div>
+              </div>
+              <div class="skill-bar">
+                <div class="skill-bar-label"><span>GIS &amp; Spatial Analytics (QGIS / Rasterio / PostGIS)</span><span>92%</span></div>
+                <div class="skill-track"><div class="skill-fill" data-width="92"></div></div>
+              </div>
+              <div class="skill-bar">
+                <div class="skill-bar-label"><span>Center-Pivot Hydraulics &amp; FAO-56 Modeling</span><span>90%</span></div>
+                <div class="skill-track"><div class="skill-fill" data-width="90"></div></div>
+              </div>
+              <div class="skill-bar">
+                <div class="skill-bar-label"><span>Python &amp; Geospatial AI (MCP / FastAPI)</span><span>88%</span></div>
+                <div class="skill-track"><div class="skill-fill" data-width="88"></div></div>
+              </div>
+              <div class="skill-bar">
+                <div class="skill-bar-label"><span>AutoCAD 2D–3D &amp; Technical Office BOQ</span><span>86%</span></div>
+                <div class="skill-track"><div class="skill-fill" data-width="86"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Column 2: Hover-Lift Tool Cloud -->
+          <div class="skill-panel">
+            <h3>Stack &amp; Software <span>02</span></h3>
+            <div class="tool-group">
+              <div class="tool-group-title">Earth Observation &amp; GIS</div>
+              <div class="tool-pills">
+                <span class="tool-pill">FAO WaPOR v3</span>
+                <span class="tool-pill">PyWaPOR</span>
+                <span class="tool-pill">QGIS &amp; PyQGIS</span>
+                <span class="tool-pill">GDAL / Rasterio</span>
+                <span class="tool-pill">GeoPandas</span>
+                <span class="tool-pill">Shapely</span>
+                <span class="tool-pill">PostGIS</span>
+                <span class="tool-pill">Leaflet</span>
+                <span class="tool-pill">EASA UAS A1/A3</span>
+              </div>
+            </div>
+
+            <div class="tool-group">
+              <div class="tool-group-title">Irrigation, Hydraulics &amp; AgTech</div>
+              <div class="tool-pills">
+                <span class="tool-pill">FAO-56</span>
+                <span class="tool-pill">CROPWAT</span>
+                <span class="tool-pill">CLIMWAT</span>
+                <span class="tool-pill">AquaCrop</span>
+                <span class="tool-pill">HEC-RAS</span>
+                <span class="tool-pill">AutoCAD 2D–3D</span>
+                <span class="tool-pill">Rain Bird / Hunter</span>
+                <span class="tool-pill">ERPNext</span>
+              </div>
+            </div>
+
+            <div class="tool-group">
+              <div class="tool-group-title">Geospatial AI &amp; Development</div>
+              <div class="tool-pills">
+                <span class="tool-pill">Python 3.11+</span>
+                <span class="tool-pill">MCP Servers</span>
+                <span class="tool-pill">FastAPI</span>
+                <span class="tool-pill">Streamlit</span>
+                <span class="tool-pill">Gemini API</span>
+                <span class="tool-pill">Docker</span>
+                <span class="tool-pill">GAMS</span>
+                <span class="tool-pill">HTML / CSS / JS</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Column 3: Circular Conic-Gradient Language Rings -->
+          <div class="skill-panel">
+            <h3>Languages <span>03</span></h3>
+            <div class="lang-list">
+              <div class="lang-card">
+                <div class="lang-ring" style="--p: 100"><span>AR</span></div>
+                <div>
+                  <strong>Arabic</strong>
+                  <small>Native / Mother tongue</small>
+                </div>
+              </div>
+              <div class="lang-card">
+                <div class="lang-ring" style="--p: 78"><span>EN</span></div>
+                <div>
+                  <strong>English</strong>
+                  <small>B2 · Professional working</small>
+                </div>
+              </div>
+              <div class="lang-card">
+                <div class="lang-ring" style="--p: 44"><span>IT</span></div>
+                <div>
+                  <strong>Italian</strong>
+                  <small>A2 · Living in Bari, Italy</small>
+                </div>
+              </div>
+              <div class="lang-card">
+                <div class="lang-ring" style="--p: 24"><span>FR</span></div>
+                <div>
+                  <strong>French</strong>
+                  <small>A1 · Foundational</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         SECTION 7: DARK JEWEL CONTACT CARD & FOOTER
+         ==================================================================== -->
+    <section class="band" id="contact" style="padding-bottom: 24px;">
+      <div class="container">
+        <div class="contact-jewel" data-reveal>
+          <div class="contact-copy">
+            <div class="eyebrow" style="color: var(--jewel-accent);">Let's Work Together</div>
+            <h2>Let's build smarter, more <span class="serif-italic">resilient water systems.</span></h2>
+            <p>
+              Actively seeking full-time roles and R&amp;D engineering opportunities in Water Management, Remote Sensing / Earth Observation, and Smart Agriculture across Europe, MENA, and remote teams.
+            </p>
+            <div class="contact-actions">
+              <button type="button" class="btn btn-white" id="copy-email-btn">Copy email</button>
+              <a href="assets/Mahmoud_Genaidy_CV.pdf" download="Mahmoud_Genaidy_CV.pdf" class="btn btn-dark-ghost">Download CV (PDF)</a>
+              <button type="button" class="btn btn-dark-ghost" data-open-more>More About Mahmoud</button>
+            </div>
+          </div>
+
+          <div class="contact-links">
+            <a href="mailto:mahmoudgenaidy23@gmail.com" class="contact-link-row">
+              <span>mahmoudgenaidy23@gmail.com</span>
+              <span>Email ↗</span>
+            </a>
+            <a href="https://www.linkedin.com/in/abdelmageed2000/" target="_blank" rel="noopener noreferrer" class="contact-link-row">
+              <span>LinkedIn · Mahmoud Genaidy</span>
+              <span>Profile ↗</span>
+            </a>
+            <a href="https://github.com/Migox3" target="_blank" rel="noopener noreferrer" class="contact-link-row">
+              <span>GitHub · @Migox3</span>
+              <span>Repos ↗</span>
+            </a>
+            <a href="https://wa.me/393515382063" target="_blank" rel="noopener noreferrer" class="contact-link-row">
+              <span>WhatsApp · +39 351 538 2063</span>
+              <span>Chat ↗</span>
+            </a>
+          </div>
+        </div>
+
+        <footer class="site-footer">
+          <span>© 2026 Mahmoud Genaidy · Water Management · Remote Sensing · Smart Agriculture</span>
+          <span id="bari-clock">41.04°N 16.88°E · Bari, Italy</span>
+          <a href="#top" style="color: var(--accent);">Back to top ↑</a>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- Floating Organic Aura Dock (Compact Bottom-Right, Context-Aware) -->
+  <button type="button" class="floating-dock is-quiet" id="floating-dock" data-open-more aria-label="Open More About Mahmoud — Sportsman life, volunteering, and travel">
+    <span class="dock-orb-wrap" aria-hidden="true">
+      <canvas id="dock-orb-canvas" class="dock-orb-canvas"></canvas>
+    </span>
+    <span class="dock-text">
+      <strong>More about Mahmoud</strong>
+      <small>Sports · Volunteering · Travel</small>
+    </span>
+  </button>
+
+  <!-- ======================================================================
+       MODAL 1: "MORE ABOUT MAHMOUD" (Sportsman · Volunteering · Travel)
+       ====================================================================== -->
+  <div id="more-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="more-modal-title" aria-hidden="true">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <div>
+          <div class="eyebrow" style="margin-bottom: 4px;">Beyond Engineering</div>
+          <h3 id="more-modal-title">More About <span class="serif-italic">Mahmoud</span></h3>
+        </div>
+        <button type="button" class="modal-close" data-close-more aria-label="Close modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="modal-tabs" role="tablist" aria-label="Personal chapters">
+        <button type="button" class="modal-tab is-active" role="tab" aria-selected="true" data-more-tab="sports">Sportsman Life · #23</button>
+        <button type="button" class="modal-tab" role="tab" aria-selected="false" data-more-tab="volunteer">Volunteering</button>
+        <button type="button" class="modal-tab" role="tab" aria-selected="false" data-more-tab="travel">Travel · 15 Countries</button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Live Interactive Three.js 3D Motion Graphics Stage (switches per tab!) -->
+        <div class="more-3d-stage" id="more-3d-stage">
+          <div class="more-3d-hud-top">
+            <span class="more-3d-pill" id="more-3d-pill">3D SCENE · #23 BASKETBALL &amp; DUAL FEDERATIONS</span>
+            <span class="more-3d-hint" id="more-3d-hint">Move cursor to orbit 3D view</span>
+          </div>
+          <canvas id="more-3d-canvas" class="more-3d-canvas" aria-label="Interactive 3D motion graphic for Mahmoud's personal chapters"></canvas>
+          <div class="more-3d-hud-bottom" id="more-3d-caption">
+            <span>PLAYER 2015–2022</span>
+            <span>·</span>
+            <span>REFEREE 2018–PRESENT (EGYPT &amp; ITALY FIP)</span>
+          </div>
+        </div>
+
+        <!-- Chapter 1: Sportsman Life -->
+        <div id="more-panel-sports" class="more-panel">
+          <div class="story-grid-2">
+            <div class="story-card story-card--3d">
+              <div class="story-card__tag">2015 – 2022 · Jersey #23</div>
+              <h4>Former Competitive Basketball Player</h4>
+              <p>
+                Seven seasons of competitive basketball wearing <strong>#23</strong> shaped how I work inside high-performing engineering teams—staying composed under clock pressure, reading fast-changing plays, and putting team execution first.
+              </p>
+            </div>
+            <div class="story-card story-card--3d">
+              <div class="story-card__tag">2018 – Present · Two Federations</div>
+              <h4>Certified Basketball Referee (Egypt &amp; Italy)</h4>
+              <p>
+                Active certified referee with the <strong>Egyptian Basketball Federation</strong> (Cairo, 08/2018–Present) and the <strong>Italian Basketball Federation / FIP</strong> (Bari, 11/2024–Present). Officiating sharpens split-second objectivity, mastery of complex rulebooks, and calm leadership on the court.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chapter 2: Volunteering -->
+        <div id="more-panel-volunteer" class="more-panel is-hidden">
+          <div class="story-grid-2">
+            <div class="story-card story-card--3d">
+              <div class="story-card__tag">05/2026 – 08/2026 · Matera, Italy</div>
+              <h4>European Solidarity Corps (ESC) Long-Term Volunteer</h4>
+              <p>
+                Supported creative workshops for young people, strengthened facilitation skills, promoted Erasmus+ and ESC through interactive school and youth activities, assisted in planning international projects, produced radio, podcast, web, and social media content, learned NGO management, and delivered a personal skill-based community project.
+              </p>
+            </div>
+            <div class="story-card story-card--3d">
+              <div class="story-card__tag">11/2025 – 12/2025 · Altamura, Italy</div>
+              <h4>Crafting Inclusion — Link Association</h4>
+              <p>
+                Participated in Link Association's short-term international volunteering program in Puglia, collaborating across nationalities to design inclusive workshops, build local community ties, and champion cross-cultural teamwork.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Chapter 3: Travel Passion (15 Interactive Country Flags -> Rotates 3D Globe!) -->
+        <div id="more-panel-travel" class="more-panel is-hidden">
+          <div class="travel-flags-panel">
+            <div class="travel-flags-header">
+              <strong>15 Countries Explored</strong>
+              <span>Click any flag to rotate the 3D globe &amp; inspect stop</span>
+            </div>
+            <div class="travel-flag-grid" id="travel-flag-grid" role="group" aria-label="Select any of the 15 countries Mahmoud has visited"></div>
+            <p class="travel-note-card" id="travel-note">
+              <strong>Italy (Bari · Matera · Parma):</strong> Current base in Valenzano / Bari — MSc at CIHEAM Bari &amp; Politecnico di Bari, Italian Basketball Federation (FIP) referee, and ESC volunteering in Matera &amp; Altamura.
+            </p>
+          </div>
+
+          <div class="travel-photo-banner">
+            <div class="travel-banner-copy">
+              <span class="travel-photo-tag">CAIRO · BARI · MATERA · 15 COUNTRIES</span>
+              <h4>Cross-Cultural Engineering &amp; Field Perspective</h4>
+              <p>
+                From desert irrigation pivots in Egypt to Mediterranean research in Puglia and European youth projects across Central, Northern &amp; Balkan Europe.
+              </p>
+            </div>
+            <img class="travel-banner-cutout" src="assets/mahmoud-hero-matera.png" alt="Mahmoud Genaidy studio cutout portrait" loading="lazy" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MODAL 2: CINEMA VIDEO & 6-FIGURE PUBLICATION LIGHTBOX
+       ====================================================================== -->
+  <div id="media-lightbox" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" aria-hidden="true">
+    <div class="lightbox-sheet">
+      <div class="lightbox-top">
+        <strong id="lightbox-title">Media Preview</strong>
+        <button type="button" class="modal-close" style="border-color: rgba(255,255,255,0.2); color: #fff;" data-close-lightbox aria-label="Close media viewer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="lightbox-stage" id="lightbox-stage"></div>
+      <div class="lightbox-bar">
+        <span id="lightbox-caption"></span>
+        <div class="lightbox-nav" id="lightbox-nav" style="display:none;">
+          <button type="button" class="submode-btn" id="fig-prev">← Prev</button>
+          <button type="button" class="submode-btn" id="fig-next">Next →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Feedback -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.150.1/build/three.min.js"></script>
+  <script src="js/flags-data.js"></script>
+  <script src="js/satellite-3d.js"></script>
+  <script src="js/more-about-3d.js"></script>
+  <script src="js/motion-hero.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

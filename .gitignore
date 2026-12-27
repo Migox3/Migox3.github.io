@@ -1,0 +1,5 @@
+# Internal design/planning docs & OS temp files
+docs/
+.DS_Store
+Thumbs.db
+*.log

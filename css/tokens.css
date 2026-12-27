@@ -1,0 +1,142 @@
+/* ==========================================================================
+   Mahmoud Genaidy — Unified Tonal Color Token System
+   Warm Alabaster Sand (60%) · Crisp Ivory (30%) · Deep Botanical Forest (10%)
+   ========================================================================== */
+
+:root {
+  /* Primitive Unified Tonal Palette (Single Botanical-Sage Hue Family + Warm Stone) */
+  --p-stone-0: #fcfbf8;
+  --p-stone-50: #f5f4f0;
+  --p-stone-100: #eceae3;
+  --p-stone-200: #dfdcd3;
+
+  --p-forest-950: #0f1714;
+  --p-forest-900: #14201c;
+  --p-forest-850: #192823;
+  --p-forest-800: #16221e;
+  --p-forest-700: #1f5744;
+  --p-forest-600: #2b6d57;
+  --p-forest-400: #7bc4a9;
+  --p-forest-300: #93d4bc;
+
+  --p-mineral-600: #2b6d65;
+  --p-mineral-400: #6db5aa;
+  --p-sand-600: #8b7a5e;
+  --p-sand-400: #c2b08f;
+  --p-clay-500: #b8685c;
+
+  /* Semantic Surface & Ink (Light Mode — Serene Warm Alabaster) */
+  --bg: var(--p-stone-50);
+  --bg-2: var(--p-stone-100);
+  --surface: var(--p-stone-0);
+  --surface-elevated: rgba(252, 251, 248, 0.92);
+  --surface-glass: rgba(252, 251, 248, 0.82);
+  --line: rgba(22, 34, 30, 0.085);
+  --line-strong: rgba(22, 34, 30, 0.16);
+
+  --ink: var(--p-forest-800);
+  --ink-2: #3a4b44;
+  --muted: #63746c;
+
+  --accent: var(--p-forest-700);
+  --accent-2: var(--p-forest-600);
+  --accent-ink: #ffffff;
+  --accent-soft: rgba(31, 87, 68, 0.085);
+  --water: var(--p-mineral-600);
+  --water-soft: rgba(43, 109, 101, 0.09);
+  --sun: var(--p-sand-600);
+  --sun-soft: rgba(139, 122, 94, 0.095);
+  --danger: var(--p-clay-500);
+  --selection: rgba(31, 87, 68, 0.18);
+
+  /* Unified Matte Deep-Forest Feature Islands (Contact, Lightbox, 3D Modal) */
+  --jewel-bg: var(--p-forest-900);
+  --jewel-bg-2: var(--p-forest-850);
+  --jewel-stage: #101a17;
+  --jewel-hud: #0d1513;
+  --jewel-line: rgba(236, 242, 238, 0.11);
+  --jewel-ink: #ecf2ee;
+  --jewel-muted: #93a79e;
+  --jewel-accent: var(--p-forest-400);
+
+  /* Whisper-Quiet Tonal Ambient Mist & Shadows */
+  --blob-1: rgba(31, 87, 68, 0.065);
+  --blob-2: rgba(43, 109, 101, 0.055);
+  --blob-3: rgba(139, 122, 94, 0.048);
+  --dot-color: rgba(22, 34, 30, 0.048);
+  --cursor-glow: rgba(31, 87, 68, 0.055);
+  --shadow-sm: 0 2px 10px rgba(20, 32, 28, 0.04);
+  --shadow-md: 0 10px 28px rgba(20, 32, 28, 0.065);
+  --shadow-lg: 0 22px 54px rgba(20, 32, 28, 0.095);
+
+  /* Typography */
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  /* Fluid Type Scale */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.35rem;
+  --text-h2: clamp(2rem, 3.8vw, 3.25rem);
+  --text-h1: clamp(2.85rem, 5.6vw, 4.75rem);
+
+  /* Layout & Radii */
+  --container: 1180px;
+  --gutter: clamp(18px, 4vw, 44px);
+  --r-sm: 12px;
+  --r-md: 20px;
+  --r-lg: 28px;
+  --r-pill: 9999px;
+
+  /* Motion Curves */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Dark Mode — Exact Tonal Mirror (Velvety Deep Forest-Slate + Soft Botanical Sage) */
+[data-theme="dark"] {
+  --bg: var(--p-forest-950);
+  --bg-2: #15201c;
+  --surface: #1a2722;
+  --surface-elevated: rgba(26, 39, 34, 0.92);
+  --surface-glass: rgba(16, 25, 22, 0.84);
+  --line: rgba(236, 242, 238, 0.09);
+  --line-strong: rgba(236, 242, 238, 0.17);
+
+  --ink: #ecf2ee;
+  --ink-2: #b8c8c1;
+  --muted: #7f948b;
+
+  --accent: var(--p-forest-400);
+  --accent-2: var(--p-forest-300);
+  --accent-ink: #0b1512;
+  --accent-soft: rgba(123, 196, 169, 0.13);
+  --water: var(--p-mineral-400);
+  --water-soft: rgba(109, 181, 170, 0.13);
+  --sun: var(--p-sand-400);
+  --sun-soft: rgba(194, 176, 143, 0.12);
+  --danger: #d17d70;
+  --selection: rgba(123, 196, 169, 0.24);
+
+  --jewel-bg: #0b120f;
+  --jewel-bg-2: #121d19;
+  --jewel-stage: #0e1714;
+  --jewel-hud: #0a110f;
+  --jewel-line: rgba(236, 242, 238, 0.10);
+  --jewel-ink: #ecf2ee;
+  --jewel-muted: #8ea39a;
+  --jewel-accent: var(--p-forest-400);
+
+  --blob-1: rgba(123, 196, 169, 0.075);
+  --blob-2: rgba(109, 181, 170, 0.065);
+  --blob-3: rgba(194, 176, 143, 0.045);
+  --dot-color: rgba(236, 242, 238, 0.045);
+  --cursor-glow: rgba(123, 196, 169, 0.065);
+  --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.22);
+  --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.30);
+  --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.40);
+}
