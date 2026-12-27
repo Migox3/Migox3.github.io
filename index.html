@@ -50,6 +50,10 @@
   <header class="nav-wrap">
     <nav class="nav-pill" aria-label="Primary navigation">
       <a href="#top" class="brand-link">
+        <span class="brand-pixel-wrap" aria-hidden="true">
+          <img class="brand-pixel brand-pixel--idle" src="assets/pixel/avatar-closed.png" alt="" />
+          <img class="brand-pixel brand-pixel--smile" src="assets/pixel/avatar-open.png" alt="" />
+        </span>
         <span>Mahmoud Genaidy</span>
       </a>
 
@@ -141,9 +145,17 @@
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
                 Download CV (PDF)
               </a>
-              <button type="button" class="btn btn--ghost" data-open-video="wapor-mcp">
+              <button type="button" class="btn btn--ghost btn--intro-sit" data-open-video="intro-reel">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6 4 20 12 6 20 6 4"/></svg>
-                45s Showreel
+                <span>Intro Video</span>
+                <!-- Animated Pixel-Art Mahmoud Sitting Right on Top of This Button! -->
+                <span class="px-sitter" aria-hidden="true">
+                  <img class="px-sit-body px-sit-body--idle" src="assets/pixel/sit-upper-closed.png" alt="" />
+                  <img class="px-sit-body px-sit-body--blink" src="assets/pixel/sit-upper-blink.png" alt="" />
+                  <img class="px-sit-body px-sit-body--open" src="assets/pixel/sit-upper-open.png" alt="" />
+                  <img class="px-sit-leg px-sit-leg--l" src="assets/pixel/sit-leg-l.png" alt="" />
+                  <img class="px-sit-leg px-sit-leg--r" src="assets/pixel/sit-leg-r.png" alt="" />
+                </span>
               </button>
             </div>
 
@@ -305,9 +317,12 @@
     <section class="band" id="work">
       <div class="container">
         <div class="section-head-row" data-reveal>
-          <div>
-            <div class="eyebrow">Water &amp; Remote-Sensing Work</div>
-            <h2 class="section-title">What I've <span class="serif-italic">built &amp; validated</span></h2>
+          <div class="section-head-with-char">
+            <div>
+              <div class="eyebrow">Water &amp; Remote-Sensing Work</div>
+              <h2 class="section-title">What I've <span class="serif-italic">built &amp; validated</span></h2>
+            </div>
+            <img class="px-teacher-mascot" src="assets/pixel/teacher.png" alt="" aria-hidden="true" loading="lazy" />
           </div>
 
           <div class="filter-bar" role="group" aria-label="Filter flagship projects">
@@ -793,7 +808,9 @@
          ==================================================================== -->
     <section class="band" id="contact" style="padding-bottom: 24px;">
       <div class="container">
-        <div class="contact-jewel" data-reveal>
+        <div class="contact-jewel-stage" data-reveal>
+          <img class="px-space-mascot" src="assets/pixel/space.png" alt="" aria-hidden="true" loading="lazy" />
+          <div class="contact-jewel">
           <div class="contact-copy">
             <div class="eyebrow" style="color: var(--jewel-accent);">Let's Work Together</div>
             <h2>Let's build smarter, more <span class="serif-italic">resilient water systems.</span></h2>
@@ -825,6 +842,7 @@
               <span>Chat ↗</span>
             </a>
           </div>
+          </div>
         </div>
 
         <footer class="site-footer">
@@ -836,10 +854,11 @@
     </section>
   </main>
 
-  <!-- Floating Organic Aura Dock (Compact Bottom-Right, Context-Aware) -->
+  <!-- Floating Pixel-Character Dock (Compact Bottom-Right, Context-Aware) -->
   <button type="button" class="floating-dock is-quiet" id="floating-dock" data-open-more aria-label="Open More About Mahmoud — Sportsman life, volunteering, and travel">
-    <span class="dock-orb-wrap" aria-hidden="true">
-      <canvas id="dock-orb-canvas" class="dock-orb-canvas"></canvas>
+    <span class="dock-pixel-wrap" aria-hidden="true">
+      <img class="dock-pixel dock-pixel--idle" src="assets/pixel/avatar-closed.png" alt="" />
+      <img class="dock-pixel dock-pixel--smile" src="assets/pixel/avatar-open.png" alt="" />
     </span>
     <span class="dock-text">
       <strong>More about Mahmoud</strong>

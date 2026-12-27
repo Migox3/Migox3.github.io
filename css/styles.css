@@ -212,7 +212,8 @@ img, video, svg, canvas {
 .brand-link {
   display: inline-flex;
   align-items: center;
-  padding-left: 12px;
+  gap: 9px;
+  padding-left: 6px;
   font-weight: 700;
   font-size: 0.96rem;
   letter-spacing: -0.025em;
@@ -223,6 +224,37 @@ img, video, svg, canvas {
 
 .brand-link:hover {
   color: var(--accent);
+}
+
+.brand-pixel-wrap {
+  position: relative;
+  width: 30px;
+  height: 35px;
+  flex-shrink: 0;
+  margin-top: -2px;
+}
+
+.brand-pixel {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+  transition: opacity 0.14s ease, transform 0.22s var(--ease-out);
+}
+
+.brand-pixel--smile {
+  opacity: 0;
+}
+
+.brand-link:hover .brand-pixel--idle {
+  opacity: 0;
+}
+
+.brand-link:hover .brand-pixel--smile {
+  opacity: 1;
+  transform: translateY(-1.5px) scale(1.05);
 }
 
 .nav-links {
@@ -587,7 +619,7 @@ section.band {
   font-size: 1rem;
   color: var(--muted);
   max-width: 520px;
-  margin-bottom: 26px;
+  margin-bottom: 36px;
   line-height: 1.68;
 }
 
@@ -602,6 +634,98 @@ section.band {
   align-items: center;
   gap: 11px;
   margin-bottom: 22px;
+}
+
+/* Animated Pixel-Art Mahmoud Sitting Right on Top of the Intro Video Button */
+.btn--intro-sit {
+  overflow: visible;
+  padding-right: 54px;
+}
+
+.px-sitter {
+  position: absolute;
+  right: 8px;
+  bottom: calc(100% - 2px);
+  width: 40px;
+  height: 78px;
+  pointer-events: none;
+  z-index: 4;
+  filter: drop-shadow(0 4px 8px rgba(20, 32, 28, 0.16));
+  transition: transform 0.24s var(--ease-out);
+}
+
+.px-sit-body {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+}
+
+.px-sit-body--blink {
+  opacity: 0;
+  animation: pxSitBlink 4.2s infinite;
+}
+
+.px-sit-body--open {
+  opacity: 0;
+}
+
+.btn--intro-sit:hover .px-sit-body--idle,
+.btn--intro-sit:hover .px-sit-body--blink {
+  opacity: 0;
+  animation: none;
+}
+
+.btn--intro-sit:hover .px-sit-body--open {
+  opacity: 1;
+}
+
+.btn--intro-sit:hover .px-sitter {
+  transform: translateY(-2px);
+}
+
+.px-sit-leg {
+  position: absolute;
+  top: calc(100% - 3px);
+  width: 15px;
+  height: auto;
+  image-rendering: pixelated;
+  transform-origin: 50% 2px;
+}
+
+.px-sit-leg--l {
+  left: 6px;
+  animation: pxLegSwingL 2.1s ease-in-out infinite;
+}
+
+.px-sit-leg--r {
+  left: 20px;
+  animation: pxLegSwingR 2.1s ease-in-out infinite;
+}
+
+.btn--intro-sit:hover .px-sit-leg--l {
+  animation-duration: 0.75s;
+}
+
+.btn--intro-sit:hover .px-sit-leg--r {
+  animation-duration: 0.75s;
+}
+
+@keyframes pxSitBlink {
+  0%, 91%, 96%, 100% { opacity: 0; }
+  92%, 95% { opacity: 1; }
+}
+
+@keyframes pxLegSwingL {
+  0%, 100% { transform: rotate(-6deg) translateY(0); }
+  50% { transform: rotate(7deg) translateY(-1px); }
+}
+
+@keyframes pxLegSwingR {
+  0%, 100% { transform: rotate(7deg) translateY(-1px); }
+  50% { transform: rotate(-6deg) translateY(0); }
 }
 
 .hero-socials {
@@ -1353,6 +1477,26 @@ section.band {
   margin-bottom: 34px;
 }
 
+.section-head-with-char {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+.px-teacher-mascot {
+  height: 66px;
+  width: auto;
+  image-rendering: pixelated;
+  flex-shrink: 0;
+  margin-bottom: -4px;
+  filter: drop-shadow(0 6px 12px rgba(20, 32, 28, 0.14));
+  transition: transform 0.28s var(--ease-out);
+}
+
+.section-head-with-char:hover .px-teacher-mascot {
+  transform: translateY(-4px) rotate(-2deg);
+}
+
 .filter-bar {
   display: flex;
   flex-wrap: wrap;
@@ -1892,6 +2036,28 @@ section.band {
    SECTION 7: DARK JEWEL CONTACT CARD & FOOTER
    ========================================================================== */
 
+.contact-jewel-stage {
+  position: relative;
+}
+
+.px-space-mascot {
+  position: absolute;
+  top: -42px;
+  right: clamp(20px, 4vw, 52px);
+  height: 82px;
+  width: auto;
+  z-index: 5;
+  pointer-events: none;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 12px 20px rgba(11, 18, 15, 0.36));
+  animation: pxZeroG 4.8s ease-in-out infinite;
+}
+
+@keyframes pxZeroG {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-8px) rotate(3deg); }
+}
+
 .contact-jewel {
   background: var(--jewel-bg);
   color: var(--jewel-ink);
@@ -2044,18 +2210,35 @@ section.band {
   box-shadow: var(--shadow-lg);
 }
 
-.dock-orb-wrap {
-  width: 28px;
-  height: 28px;
-  border-radius: 50%;
-  overflow: hidden;
+.dock-pixel-wrap {
+  width: 32px;
+  height: 36px;
   position: relative;
   flex-shrink: 0;
+  margin-top: -4px;
 }
 
-.dock-orb-canvas {
+.dock-pixel {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+  transition: opacity 0.15s ease, transform 0.22s var(--ease-out);
+}
+
+.dock-pixel--smile {
+  opacity: 0;
+}
+
+.floating-dock:hover .dock-pixel--idle {
+  opacity: 0;
+}
+
+.floating-dock:hover .dock-pixel--smile {
+  opacity: 1;
+  transform: translateY(-2px) scale(1.06);
 }
 
 .dock-text {
@@ -2299,8 +2482,10 @@ section.band {
 }
 
 .lightbox-stage video {
-  width: 100%;
-  max-height: 68vh;
+  width: auto;
+  max-width: 100%;
+  max-height: 74vh;
+  margin-inline: auto;
   border-radius: 12px;
   background: var(--jewel-hud);
 }
@@ -2387,7 +2572,29 @@ section.band {
   .skills-grid {
     grid-template-columns: 1fr;
   }
-  .contact-jewel {
+  .contact-jewel-stage {
+  position: relative;
+}
+
+.px-space-mascot {
+  position: absolute;
+  top: -42px;
+  right: clamp(20px, 4vw, 52px);
+  height: 82px;
+  width: auto;
+  z-index: 5;
+  pointer-events: none;
+  image-rendering: pixelated;
+  filter: drop-shadow(0 12px 20px rgba(11, 18, 15, 0.36));
+  animation: pxZeroG 4.8s ease-in-out infinite;
+}
+
+@keyframes pxZeroG {
+  0%, 100% { transform: translateY(0) rotate(-3deg); }
+  50% { transform: translateY(-8px) rotate(3deg); }
+}
+
+.contact-jewel {
     grid-template-columns: 1fr;
   }
 }
@@ -2431,6 +2638,16 @@ section.band {
   }
   .hero-ctas .btn {
     width: 100%;
+  }
+  .btn--intro-sit {
+    margin-top: 36px;
+  }
+  .px-teacher-mascot {
+    height: 52px;
+  }
+  .px-space-mascot {
+    height: 66px;
+    top: -32px;
   }
   .floating-dock {
     right: 14px;

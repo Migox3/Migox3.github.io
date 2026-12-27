@@ -411,11 +411,20 @@
   const lbNav = document.getElementById('lightbox-nav');
 
   const VIDEOS = {
+    'intro-reel': {
+      title: 'Mahmoud Genaidy — Pixel-Art Introduction Video (0:49)',
+      src: 'assets/videos/mahmoud-intro-reel.mp4',
+      poster: 'assets/videos/mahmoud-intro-poster.jpg',
+      externalUrl: 'https://www.linkedin.com/in/abdelmageed2000/',
+      externalLabel: 'View on LinkedIn ↗',
+      caption: 'From Cairo & CIHEAM Bari to 20 m FAO WaPOR v3 satellite wheat diagnostics and open-source Geospatial AI.'
+    },
     'wapor-assistant': {
       title: 'WaPOR v3 Assistant — Interactive Satellite Water & Crop Analytics (1:35)',
       src: 'assets/videos/wapor-assistant-demo.mp4',
       poster: 'assets/videos/wapor-assistant-poster.jpg',
       externalUrl: 'https://lnkd.in/p/e-sVYsM8',
+      externalLabel: 'View LinkedIn Post ↗',
       caption: 'Draw a circle on a center-pivot field, ask in plain English, drill down to a single 20 m pixel time series, and inspect raw FAO WaPOR v3 sources.'
     },
     'wapor-mcp': {
@@ -450,7 +459,8 @@
     lbMode = 'video';
     lbTitle.textContent = v.title;
     if (v.externalUrl) {
-      lbCaption.innerHTML = `${v.caption} &nbsp;<a href="${v.externalUrl}" target="_blank" rel="noopener noreferrer" style="color:#7bc4a9; text-decoration:underline; white-space:nowrap;">View LinkedIn Post ↗</a>`;
+      const linkText = v.externalLabel || 'View LinkedIn Post ↗';
+      lbCaption.innerHTML = `${v.caption} &nbsp;<a href="${v.externalUrl}" target="_blank" rel="noopener noreferrer" style="color:#7bc4a9; text-decoration:underline; white-space:nowrap;">${linkText}</a>`;
     } else {
       lbCaption.textContent = v.caption;
     }
