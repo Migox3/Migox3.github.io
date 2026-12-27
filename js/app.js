@@ -128,6 +128,7 @@
   const typeEl = document.getElementById('hero-type-word');
   const phrases = [
     'FAO WaPOR v3 analytics',
+    'vibe-coded GIS for agriculture',
     'center-pivot diagnostics',
     'Geospatial AI & MCP tools',
     'precision irrigation systems'
